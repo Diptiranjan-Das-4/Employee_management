@@ -24,6 +24,7 @@ const allowedOrigins = [
   "https://employee-management-beta-black.vercel.app",
   "https://employee-management-git-main-drd15.vercel.app",
   "https://employee-management-pmsp33oib-drd15.vercel.app",
+  "https://employee-management-k445b0ijp-drd15.vercel.app",
 ];
 
 // Allow this project's Vercel preview deployments
