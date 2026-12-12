@@ -22,8 +22,14 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://employee-management-drd15.vercel.app",
   "https://employee-management-beta-black.vercel.app",
+  "https://employee-management-git-main-drd15.vercel.app",
+  "https://employee-management-pmsp33oib-drd15.vercel.app",
 ];
 
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+}));
 // CORS configuration
 app.use(
   cors({
