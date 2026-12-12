@@ -18,34 +18,41 @@ dotenv.config();
 const app = express();
 
 // Allowed frontend origins
-
 const allowedOrigins = [
   "http://localhost:5173",
   "https://employee-management-drd15.vercel.app",
   "https://employee-management-beta-black.vercel.app",
   "https://employee-management-git-main-drd15.vercel.app",
   "https://employee-management-pmsp33oib-drd15.vercel.app",
-  "https://employee-management-qjto5f5c7-drd15.vercel.app",
 ];
 
-app.use(
-  cors({
-    origin: allowedOrigins,
-    credentials: true,
-  })
-);
+// Allow this project's Vercel preview deployments
+const vercelPreviewOrigin =
+  /^https:\/\/employee-management-[a-z0-9]+-drd15\.vercel\.app$/;
 
 // CORS configuration
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        vercelPreviewOrigin.test(origin)
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origin not allowed by CORS"));
+    },
     credentials: true,
   })
 );
 
+// Body parser and cookie parser
 app.use(express.json());
 app.use(cookieParser());
 
+// Health check
 app.get("/", (req, res) => {
   res.status(200).json({
     message: "Employee Management System API is running",
@@ -60,8 +67,10 @@ app.use("/api/leaves", leaveRoutes);
 app.use("/api/payroll", payrollRoutes);
 app.use("/api/daily-payroll-entries", dailyPayrollEntryRoutes);
 
+// Server configuration
 const PORT = process.env.PORT || 5000;
 
+// Start server
 const startServer = async () => {
   try {
     await connectDB();
