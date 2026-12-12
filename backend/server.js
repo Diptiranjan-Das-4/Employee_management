@@ -1,3 +1,4 @@
+
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
@@ -16,9 +17,17 @@ dotenv.config();
 
 const app = express();
 
+// Allowed frontend origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://employee-management-drd15.vercel.app",
+  "https://employee-management-beta-black.vercel.app",
+];
+
+// CORS configuration
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   })
 );
@@ -32,16 +41,13 @@ app.get("/", (req, res) => {
   });
 });
 
+// API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/employees", employeeRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/leaves", leaveRoutes);
 app.use("/api/payroll", payrollRoutes);
-
-app.use(
-  "/api/daily-payroll-entries",
-  dailyPayrollEntryRoutes
-);
+app.use("/api/daily-payroll-entries", dailyPayrollEntryRoutes);
 
 const PORT = process.env.PORT || 5000;
 
@@ -50,7 +56,7 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
     console.error("Server startup failed:", error.message);
